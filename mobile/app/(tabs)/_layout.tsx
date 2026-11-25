@@ -8,5 +8,6 @@ export default function TabsLayout(){return <Tabs screenOptions={{headerShown:fa
  <Tabs.Screen name="index" options={{title:'Home',tabBarIcon:icon('⌂')}}/>
  <Tabs.Screen name="explore" options={{title:'Explore',tabBarIcon:icon('◇')}}/>
  <Tabs.Screen name="impact" options={{title:'Impact',tabBarIcon:icon('▥')}}/>
+ <Tabs.Screen name="community" options={{title:'Community',tabBarIcon:icon('♧')}}/>
  <Tabs.Screen name="you" options={{title:'Profile',tabBarIcon:icon('♙')}}/>
  </Tabs>}

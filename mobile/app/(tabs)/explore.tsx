@@ -13,7 +13,7 @@ export default function Explore(){
   <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{marginBottom:2}}><View style={{flexDirection:'row'}}>{[5,10,99].map(item=><Chip key={item} label={item===99?'Any time':`≤ ${item} min`} selected={minutes===item} onPress={()=>setMinutes(item)}/>)}</View></ScrollView>
   <View style={{flexDirection:'row',marginBottom:17}}>{['Any','Online','Offline'].map(item=><Chip key={item} label={item==='Offline'?'Local':item} selected={mode===item} onPress={()=>setMode(item)}/>)}</View>
   <Text style={s.heading}>{filtered.length} sample actions</Text>
-  {filtered.map(task=><TaskCard key={task.id} task={task}/>)}
+  {filtered.map(task=><TaskCard key={task.id} task={task} featured/>)}
   {!filtered.length&&<><Text style={s.body}>No actions match these filters.</Text><Button label="Clear filters" onPress={()=>{setQ('');setCause('All');setMinutes(99);setMode('Any')}}/></>}
  </Screen>
 }

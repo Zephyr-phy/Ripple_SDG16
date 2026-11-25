@@ -2,7 +2,7 @@ import React,{createContext,useContext,useEffect,useState} from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {Cause,tasks} from './data';
 type Activity={exploredAt?:string;reportedAt?:string;steps:number[]};
-type State={version:1;onboarded:boolean;nickname:string;causes:Cause[];budget:5|10;saved:string[];activity:Record<string,Activity>;refresh:number};
+type State={version:1;onboarded:boolean;nickname:string;causes:Cause[];budget:5|10|20|30;saved:string[];activity:Record<string,Activity>;refresh:number};
 const initial:State={version:1,onboarded:false,nickname:'Friend',causes:[],budget:10,saved:[],activity:{},refresh:0};
 type Store={state:State;ready:boolean;update:(fn:(s:State)=>State)=>void;reset:()=>void;plan:typeof tasks};
 const Context=createContext<Store|null>(null);
