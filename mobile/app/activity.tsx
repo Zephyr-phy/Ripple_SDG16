@@ -1,25 +1,2 @@
-import React from 'react';
-import {Alert,Text} from 'react-native';
-import {Button,Card,Screen,s} from '../src/ui';
-import {tasks} from '../src/data';
-import {useApp} from '../src/state';
-
-export default function Activity(){
-  const {state,update}=useApp();
-  const entries=tasks.filter(t=>state.activity[t.id]?.exploredAt||state.activity[t.id]?.reportedAt);
-  const remove=(id:string)=>Alert.alert('Delete this local record?','This will update your demo totals.',[
-    {text:'Cancel'},
-    {text:'Delete',style:'destructive',onPress:()=>update(current=>{
-      const activity={...current.activity};
-      delete activity[id];
-      return {...current,activity};
-    })}
-  ]);
-  return <Screen title="My activity" back>
-    {entries.length?entries.map(t=><Card key={t.id}>
-      <Text style={s.heading}>{t.title}</Text>
-      <Text style={s.meta}>{state.activity[t.id]?.reportedAt?'Self-reported · unverified':'Explored only'}</Text>
-      <Button label="Delete local record" secondary onPress={()=>remove(t.id)}/>
-    </Card>):<Text style={s.body}>No activity recorded on this device yet.</Text>}
-  </Screen>;
-}
+import React,{useState} from 'react';import {Alert,Text,View} from 'react-native';import {router} from 'expo-router';import {Button,Card,Screen,s} from '../src/ui';import {tasks} from '../src/data';import {useApp} from '../src/state';
+export default function Activity(){const {state,update}=useApp();const [index,setIndex]=useState(0);const entries=tasks.filter(t=>state.activity[t.id]?.exploredAt||state.activity[t.id]?.reportedAt);const task=entries[Math.min(index,entries.length-1)];const remove=()=>{if(!task)return;Alert.alert('Delete this local record?','This will update your demo totals.',[{text:'Cancel'},{text:'Delete',style:'destructive',onPress:()=>{update(current=>{const activity={...current.activity};delete activity[task.id];return {...current,activity}});setIndex(Math.max(0,index-1))}}])};return <Screen scroll={false} back title="My activity" subtitle={`${entries.length} local records · outcomes unverified`}>{task?<><Text style={s.meta}>{index+1} of {entries.length}</Text><Card><Text style={s.eyebrow}>{task.cause.toUpperCase()}</Text><Text style={s.heading}>{task.title}</Text><Text style={s.body}>{task.description}</Text><Text style={s.meta}>{state.activity[task.id]?.reportedAt?'Self-reported · unverified':'Explored only'} · {task.minutes} min</Text></Card><View style={{flexDirection:'row',gap:8}}><View style={{flex:1}}><Button compact secondary label="← Previous" onPress={()=>setIndex(Math.max(0,index-1))}/></View><View style={{flex:1}}><Button compact secondary label="Next →" onPress={()=>setIndex(Math.min(entries.length-1,index+1))}/></View></View><Button compact label="View action" onPress={()=>router.push(`/tasks/${task.id}`)}/><View style={{flex:1}}/><Button compact secondary label="Delete local record" onPress={remove}/></>:<Card><Text style={s.body}>No activity recorded on this device yet.</Text><Button compact label="Explore actions" onPress={()=>router.push('/(tabs)/explore')}/></Card>}</Screen>}

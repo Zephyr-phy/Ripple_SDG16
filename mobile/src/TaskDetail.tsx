@@ -1,50 +1,22 @@
 import React,{useState} from 'react';
-import {Alert,Image,Linking,Pressable,Text,TextInput,View} from 'react-native';
+import {Alert,Linking,Pressable,Text,TextInput,View} from 'react-native';
 import {useLocalSearchParams} from 'expo-router';
-import {artForTask,Button,Card,Screen,c,s} from './ui';
+import {Button,Card,Screen,c,s} from './ui';
 import {tasks} from './data';
 import {useApp} from './state';
-
 export default function TaskDetail(){
-  const {id}=useLocalSearchParams<{id:string}>();
-  const task=tasks.find(t=>t.id===id);
-  const {state,update}=useApp();
-  const [message,setMessage]=useState('I would like to share an idea for a greener local space. A small improvement could make our neighbourhood more welcoming. Thank you for considering it.');
-  if(!task)return <Screen title="Action unavailable" back><Text style={s.body}>This sample action could not be found.</Text></Screen>;
-  const activity=state.activity[task.id]||{steps:[]};
-  const art=artForTask(task.id);
-  const saved=state.saved.includes(task.id);
-  const toggleStep=(i:number)=>update(current=>{
-    const prior=current.activity[task.id]||{steps:[]};
-    const steps=prior.steps.includes(i)?prior.steps.filter(x=>x!==i):[...prior.steps,i];
-    return {...current,activity:{...current.activity,[task.id]:{...prior,steps}}};
-  });
-  const explore=()=>update(current=>{
-    const prior=current.activity[task.id]||{steps:[]};
-    return {...current,activity:{...current.activity,[task.id]:{...prior,exploredAt:prior.exploredAt||new Date().toISOString()}}};
-  });
-  const record=()=>Alert.alert('Did you personally complete this action outside this app?','Self-reported only · not independently verified. Nothing will be sent.',[
-    {text:'Not yet'},
-    {text:'Yes, record my action',onPress:()=>update(current=>{
-      const prior=current.activity[task.id]||{steps:[]};
-      return {...current,activity:{...current.activity,[task.id]:{...prior,reportedAt:prior.reportedAt||new Date().toISOString()}}};
-    })}
-  ]);
-  const undo=()=>Alert.alert('Undo this record?','Your local activity record will be updated.',[
-    {text:'Cancel'},
-    {text:'Undo',onPress:()=>update(current=>{
-      const prior=current.activity[task.id];
-      return {...current,activity:{...current.activity,[task.id]:{...prior,reportedAt:undefined}}};
-    })}
-  ]);
-  return <Screen title={task.title} subtitle={`${task.cause} · about ${task.minutes} minutes`} back>
-    {art&&<Image source={art} resizeMode="cover" accessibilityLabel="Illustration of this sample action" style={{width:'100%',height:205,borderRadius:21,marginBottom:17}}/>}
-    <Card tint><Text style={s.eyebrow}>SAMPLE ACTION GUIDE</Text><Text style={s.heading}>{task.steps.length} small steps</Text><Text style={s.body}>{task.description}</Text><View style={{flexDirection:'row',gap:5,marginTop:4}}>{task.steps.map((_,i)=><View key={i} style={{flex:1,height:9,borderRadius:6,backgroundColor:activity.steps.includes(i)?c.green:'#D1DEC9'}}/>)}</View><Text style={[s.meta,{marginTop:8}]}>{activity.steps.length} of {task.steps.length} steps checked locally</Text></Card>
-    <Text style={s.heading}>How to take action</Text>{task.steps.map((step,i)=><Pressable key={i} accessibilityRole="checkbox" accessibilityState={{checked:activity.steps.includes(i)}} onPress={()=>toggleStep(i)} style={{flexDirection:'row',alignItems:'center',gap:12,backgroundColor:activity.steps.includes(i)?'#EDF2E5':c.paper,borderColor:c.line,borderWidth:1,borderRadius:18,padding:15,marginBottom:10}}><View style={{width:34,height:34,borderRadius:17,backgroundColor:activity.steps.includes(i)?c.green:'#E7EDDF',alignItems:'center',justifyContent:'center'}}><Text style={{color:activity.steps.includes(i)?c.paper:c.forest,fontWeight:'700'}}>{activity.steps.includes(i)?'✓':i+1}</Text></View><Text style={[s.body,{flex:1,marginBottom:0}]}>{step}</Text></Pressable>)}
-    {task.id==='park'&&<Card><Text style={s.heading}>Your message draft</Text><Text style={s.body}>Edit this example in your own words. You choose the recipient and whether to send it.</Text><TextInput accessibilityLabel="Email draft" multiline value={message} onChangeText={setMessage} style={{minHeight:145,borderWidth:1,borderColor:c.line,borderRadius:14,padding:13,textAlignVertical:'top',fontSize:15,lineHeight:22,color:c.ink}}/><Button label="Open email draft  →" onPress={()=>Linking.openURL(`mailto:?subject=${encodeURIComponent('Idea for a greener local space')}&body=${encodeURIComponent(message)}`).catch(()=>Alert.alert('No email app found','You can copy your draft into an email app.'))}/></Card>}
-    <Card tint><Text style={s.heading}>Why it matters</Text><Text style={s.body}>Small contributions can help start a conversation. Ripple has not verified an organiser, an event or a real-world outcome for this example.</Text></Card>
-    <Button label={saved?'Remove saved action':'Save for later'} secondary onPress={()=>update(current=>({...current,saved:saved?current.saved.filter(x=>x!==task.id):[...current.saved,task.id]}))}/>
-    <Button label="Mark as explored" secondary onPress={explore}/>
-    {activity.reportedAt?<Button label="Undo self-report" onPress={undo}/>:<Button label="I did this action" onPress={record}/>}
-  </Screen>;
+ const {id}=useLocalSearchParams<{id:string}>();const task=tasks.find(t=>t.id===id);const {state,update}=useApp();const [step,setStep]=useState(0);const [page,setPage]=useState<'guide'|'message'|'about'>('guide');const [message,setMessage]=useState('I would like to share an idea for a greener local space. A small improvement could make our neighbourhood more welcoming. Thank you for considering it.');
+ if(!task)return <Screen scroll={false} back title="Action unavailable"><Text style={s.body}>This sample action could not be found.</Text></Screen>;
+ const activity=state.activity[task.id]||{steps:[]};const saved=state.saved.includes(task.id);const checked=activity.steps.includes(step);
+ const toggleStep=()=>update(current=>{const prior=current.activity[task.id]||{steps:[]};return {...current,activity:{...current.activity,[task.id]:{...prior,steps:checked?prior.steps.filter(x=>x!==step):[...prior.steps,step]}}}});
+ const explore=()=>update(current=>{const prior=current.activity[task.id]||{steps:[]};return {...current,activity:{...current.activity,[task.id]:{...prior,exploredAt:prior.exploredAt||new Date().toISOString()}}}});
+ const record=()=>Alert.alert('Did you personally complete this action outside this app?','Self-reported only · not independently verified. Nothing will be sent.',[{text:'Not yet'},{text:'Yes, record my action',onPress:()=>update(current=>{const prior=current.activity[task.id]||{steps:[]};return {...current,activity:{...current.activity,[task.id]:{...prior,reportedAt:prior.reportedAt||new Date().toISOString()}}}})}]);
+ const undo=()=>Alert.alert('Undo this record?','Your local activity record will be updated.',[{text:'Cancel'},{text:'Undo',onPress:()=>update(current=>{const prior=current.activity[task.id];return {...current,activity:{...current.activity,[task.id]:{...prior,reportedAt:undefined}}}})}]);
+ return <Screen scroll={false} back title={task.title} subtitle={`${task.cause} · about ${task.minutes} minutes`}>
+  <View style={{flexDirection:'row',gap:7,marginBottom:12}}>{(['guide','about',...(task.id==='park'?['message' as const]:[])] as ('guide'|'about'|'message')[]).map(p=><Pressable key={p} accessibilityRole="button" accessibilityState={{selected:page===p}} onPress={()=>setPage(p)} style={{backgroundColor:page===p?c.green:'#EAF0DF',paddingHorizontal:12,paddingVertical:8,borderRadius:18}}><Text style={{color:page===p?c.paper:c.forest,fontWeight:'700',fontSize:12}}>{p==='guide'?'Steps':p==='about'?'Why it matters':'Email draft'}</Text></Pressable>)}</View>
+  {page==='guide'?<><Text style={s.eyebrow}>STEP {step+1} OF {task.steps.length}</Text><Card tint><Text style={[s.heading,{fontSize:22}]}>One small step</Text><Text style={[s.body,{fontSize:18,lineHeight:26}]}>{task.steps[step]}</Text><Pressable accessibilityRole="checkbox" accessibilityState={{checked}} onPress={toggleStep} style={{backgroundColor:checked?c.green:c.paper,borderRadius:18,padding:12,alignItems:'center',marginTop:8}}><Text style={{color:checked?c.paper:c.forest,fontWeight:'700'}}>{checked?'✓ Step checked':'Mark this step done'}</Text></Pressable></Card><View style={{flexDirection:'row',gap:8}}><View style={{flex:1}}><Button compact secondary label="← Previous" onPress={()=>setStep(Math.max(0,step-1))}/></View><View style={{flex:1}}><Button compact secondary label="Next →" onPress={()=>setStep(Math.min(task.steps.length-1,step+1))}/></View></View><Text style={[s.meta,{marginTop:10}]}>{activity.steps.length} of {task.steps.length} steps checked locally</Text></>
+  :page==='about'?<Card tint><Text style={s.heading}>Why it matters</Text><Text style={s.body}>{task.description}</Text><Text style={s.body}>Small contributions can help start a conversation. Ripple has not verified an organiser, an event or a real-world outcome for this example.</Text></Card>
+  :<Card><Text style={s.heading}>Your message draft</Text><Text style={s.body}>Edit this example in your own words. You choose the recipient and whether to send it.</Text><TextInput accessibilityLabel="Email draft" multiline value={message} onChangeText={setMessage} style={{height:135,borderWidth:1,borderColor:c.line,borderRadius:14,padding:12,textAlignVertical:'top',fontSize:14,color:c.ink}}/><Button compact label="Open email draft  →" onPress={()=>Linking.openURL(`mailto:?subject=${encodeURIComponent('Idea for a greener local space')}&body=${encodeURIComponent(message)}`).catch(()=>Alert.alert('No email app found','You can copy your draft into an email app.'))}/></Card>}
+  <View style={{flex:1}}/><View style={{flexDirection:'row',gap:8}}><View style={{flex:1}}><Button compact secondary label={saved?'♥ Saved':'♡ Save'} onPress={()=>update(current=>({...current,saved:saved?current.saved.filter(x=>x!==task.id):[...current.saved,task.id]}))}/></View><View style={{flex:1}}><Button compact secondary label={activity.exploredAt?'✓ Explored':'Mark explored'} onPress={explore}/></View></View><Button compact label={activity.reportedAt?'Undo self-report':'I did this action'} onPress={activity.reportedAt?undo:record}/>
+ </Screen>;
 }
