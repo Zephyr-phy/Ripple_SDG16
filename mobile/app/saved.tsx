@@ -1,0 +1,2 @@
+import React from 'react';import {Text} from 'react-native';import {Screen,TaskCard,s} from '../src/ui';import {tasks} from '../src/data';import {useApp} from '../src/state';
+export default function Saved(){const {state}=useApp();const found=tasks.filter(t=>state.saved.includes(t.id));return <Screen title="Saved actions" back>{found.length?found.map(t=><TaskCard key={t.id} task={t}/>):<Text style={s.body}>No saved actions yet. Explore tasks and tap Save for later.</Text>}</Screen>}

@@ -1,0 +1,1 @@
+{"expo":{"name":"Ripple","slug":"ripple","scheme":"ripple","version":"1.0.0","orientation":"default","userInterfaceStyle":"light","plugins":["expo-router"],"experiments":{"typedRoutes":false},"ios":{"supportsTablet":true},"android":{"package":"org.ripple.demo"}}}

@@ -1,0 +1,2 @@
+import React from 'react';import {Tabs} from 'expo-router';import {c} from '../../src/ui';
+export default function TabsLayout(){return <Tabs screenOptions={{headerShown:false,tabBarActiveTintColor:c.forest,tabBarStyle:{backgroundColor:c.paper,height:64,paddingBottom:9},tabBarLabelStyle:{fontSize:14}}}><Tabs.Screen name="index" options={{title:'Today'}}/><Tabs.Screen name="explore" options={{title:'Explore'}}/><Tabs.Screen name="impact" options={{title:'Impact'}}/><Tabs.Screen name="you" options={{title:'You'}}/></Tabs>}

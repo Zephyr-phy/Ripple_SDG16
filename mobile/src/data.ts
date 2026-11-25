@@ -1,0 +1,17 @@
+export type Cause='Environment'|'Community'|'Education'|'Fairness'|'Wellbeing';
+export type Task={id:string;cause:Cause;title:string;minutes:number;mode:'Online'|'Offline';description:string;steps:string[]};
+export const causes:Cause[]=['Environment','Community','Education','Fairness','Wellbeing'];
+const make=(id:string,cause:Cause,title:string,minutes:number,mode:'Online'|'Offline',description:string,steps:string[]):Task=>({id,cause,title,minutes,mode,description,steps});
+export const tasks:Task[]=[
+make('park','Environment','Share an idea for greener local spaces',5,'Online','Prepare a constructive note for your local council.',['Choose one improvement for a public green space.','Write a brief, respectful message explaining your idea.','Find the official council contact page yourself if you decide to send it.']),
+make('clean','Environment','Discover a community clean-up',10,'Offline','Find a local event and check whether it suits your schedule.',['Look for clean-up activities through a trusted local organisation.','Check the organiser, location and accessibility.','Save details if you would like to join.']),
+make('reuse','Environment','Plan a small reuse swap',10,'Offline','Make a short plan to share an item.',['Choose an item in good condition.','Think about a trusted group for sharing.','Draft a friendly listing with collection details.']),
+make('library','Education','Support a local learning project',10,'Offline','Explore ways to volunteer your skills.',['Think of a skill you could offer.','Search for a reputable education organisation.','Review safeguarding and volunteer requirements.']),
+make('resources','Education','Share a useful free learning resource',5,'Online','Help another learner find reliable materials.',['Choose a resource you know.','Check that it is free and suitable.','Share it thoughtfully with a relevant group.']),
+make('community','Community','Find a neighbourhood activity',5,'Offline','Discover an event where you could meet neighbours.',['Browse a trusted local noticeboard.','Pick an activity aligned with your interests.','Check details and decide whether to attend.']),
+make('organise','Community','Help a group organise a small event',10,'Offline','Identify one useful planning task.',['Choose a group you are part of.','Ask if they need help with planning.','Offer a manageable contribution.']),
+make('access','Fairness','Find an accessible community opportunity',10,'Online','Look for events with inclusive participation.',['Choose a cause you care about.','Review accessibility information.','Note questions for the organiser.']),
+make('feedback','Fairness','Explore an open public consultation',10,'Online','Learn how residents can share their views.',['Find an official open consultation.','Read the background and viewpoints.','Decide independently whether to contribute.']),
+make('pause','Wellbeing','Take a mindful pause outdoors',2,'Offline','Notice a nearby natural detail.',['Find a safe place to pause.','Notice one sound, colour or texture.','Reflect on how you feel.']),
+make('thank','Community','Thank a community helper',2,'Offline','Offer a sincere thank-you in your own words.',['Think of someone who helped your community.','Choose a respectful way to thank them.','Say or write a short thank-you.']),
+make('learn','Education','Read one local learning tip',3,'Online','Find a trustworthy educational tip and reflect.',['Choose a topic you want to learn.','Read one tip from a trusted source.','Write down one question to explore later.'])];
