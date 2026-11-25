@@ -20,7 +20,7 @@ npx expo start --tunnel
 
 ## 自动化
 
-- 网站：`.github/workflows/deploy-website.yml` 在 `main` 的网站文件变更后部署 GitHub Pages。仓库须具备 Pages 使用资格且启用 GitHub Actions 发布源。
-- App：`.github/workflows/check-mobile.yml` 在 App 文件变更后安装依赖、运行 TypeScript 检查与 Expo Doctor；这验证源码，不会生成 iOS 安装包或持续运行的 Expo Go Tunnel。
+- 网站：当前仅保存源码，暂不部署。私人仓库在现有 GitHub 套餐下无法启用 Pages。
+- App：`.github/workflows/check-mobile.yml` 在 App 文件变更后安装依赖、运行 TypeScript 检查与 Expo Doctor。EAS 项目为 [`@zerofaustus/ripple-sdg16`](https://expo.dev/accounts/zerofaustus/projects/ripple-sdg16)，预览构建使用 `mobile/eas.json` 中的 `preview` 配置。
 
-移动端如需无需电脑运行的分发版本，需要配置 EAS Build / EAS Update、Expo 发布凭据，以及 iOS 分发所需的 Apple 开发者资源。不要将 Expo Go 的临时二维码当成正式发布链接。
+移动端 iOS 内部分发还需要 Apple Team 签名、测试 iPhone 设备注册和首次 EAS 构建；这些完成后才能启用无人值守的构建工作流。后续 JavaScript/图片更新可通过 EAS Update 的 `preview` 渠道发布，原生依赖变化仍需重新构建。不要将 Expo Go 的临时二维码当成正式发布链接。

@@ -1,1 +1,40 @@
-{"expo":{"name":"Ripple","slug":"ripple","scheme":"ripple","version":"1.0.0","orientation":"default","userInterfaceStyle":"light","plugins":["expo-router"],"experiments":{"typedRoutes":false},"ios":{"supportsTablet":true},"android":{"package":"org.ripple.demo"}}}
+{
+  "expo": {
+    "name": "Ripple",
+    "slug": "ripple-sdg16",
+    "owner": "zerofaustus",
+    "scheme": "ripple",
+    "version": "1.0.0",
+    "orientation": "default",
+    "userInterfaceStyle": "light",
+    "plugins": [
+      "expo-router"
+    ],
+    "experiments": {
+      "typedRoutes": false
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.zephyrphy.ripplesdg16",
+      "runtimeVersion": {
+        "policy": "appVersion"
+      }
+    },
+    "android": {
+      "package": "org.ripple.demo"
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "33fb6b29-977c-4344-850f-dba90d2f6aa5"
+      }
+    },
+    "updates": {
+      "url": "https://u.expo.dev/33fb6b29-977c-4344-850f-dba90d2f6aa5"
+    }
+  }
+}
