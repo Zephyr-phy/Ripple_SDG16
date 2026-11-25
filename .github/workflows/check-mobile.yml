@@ -28,7 +28,7 @@ jobs:
           node-version: '22'
           cache: npm
           cache-dependency-path: mobile/package-lock.json
-      - run: npm ci
+      - run: npm ci --legacy-peer-deps
       - run: npx tsc --noEmit
       - run: npx expo-doctor@latest
       - run: npx expo export --platform ios --no-bytecode --output-dir dist-check-ios
