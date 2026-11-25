@@ -4,6 +4,7 @@ import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {router} from 'expo-router';
 import {Task} from './data';
 import {useApp} from './state';
+import {RippleMark,WaveDivider} from './vector';
 
 export const c={cream:'#FFF7ED',forest:'#153F30',green:'#347A56',sage:'#DDE9D5',terra:'#C76B46',ink:'#263C38',muted:'#60706B',paper:'#FFFCF7',line:'#E7D9CA'};
 const art={
@@ -14,12 +15,12 @@ const art={
 export function artForTask(id:string){if(id==='plant')return art.planting;if(['community','organise','clean'].includes(id))return art.community;if(['park','feedback'].includes(id))return art.civic;return undefined}
 export function artForCause(cause:Task['cause']){if(cause==='Environment')return art.planting;if(cause==='Community')return art.community;if(cause==='Fairness')return art.civic;return undefined}
 
-export function Brand(){return <View style={s.brand}><Text style={s.waves}>≋</Text><Text style={s.brandName}>Ripple</Text></View>}
+export function Brand(){return <View style={s.brand}><RippleMark size={43}/><Text style={[s.brandName,{marginLeft:3}]}>Ripple</Text></View>}
 export function Screen({children,title,subtitle,back=false,notice=true,scroll=true}:{children:React.ReactNode;title?:string;subtitle?:string;back?:boolean;notice?:boolean;scroll?:boolean}){
  const insets=useSafeAreaInsets();
  const content=<View style={[s.container,!scroll&&{flex:1,paddingHorizontal:18,paddingTop:insets.top+4,paddingBottom:back?insets.bottom+12:8}]}>
    <View style={[s.topline,!scroll&&{minHeight:41}]}>{back&&<Pressable accessibilityRole="button" accessibilityLabel="Back" onPress={()=>router.back()}><Text style={[s.back,!scroll&&{fontSize:32,lineHeight:38}]}>‹</Text></Pressable>}<Brand/></View>
-   <ImageBackground source={require('../assets/header-landscape.png')} resizeMode="cover" style={[s.landscape,!scroll&&{height:43,marginBottom:6}]}/>
+   <ImageBackground source={require('../assets/header-landscape.png')} resizeMode="cover" style={[s.landscape,!scroll&&{height:43,marginBottom:2}]}/><WaveDivider/>
    {title&&<Text style={[s.title,!scroll&&{fontSize:29,lineHeight:34,marginBottom:3}]}>{title}</Text>}{subtitle&&<Text style={[s.subtitle,!scroll&&{fontSize:13,lineHeight:18,marginBottom:8}]}>{subtitle}</Text>}
    {notice&&<Text style={[s.notice,!scroll&&{fontSize:9,marginBottom:10}]}>DEMO ACTIONS · OUTCOMES NOT VERIFIED</Text>}{children}
   </View>;
