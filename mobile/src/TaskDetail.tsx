@@ -28,7 +28,7 @@ export default function TaskDetail(){
       return {...current,activity:{...current.activity,[task.id]:{...prior,reportedAt:prior.reportedAt||new Date().toISOString()}}};
     })}
   ]);
-  const undo=()=>Alert.alert('Undo this record?','Your demo points will be updated.',[
+  const undo=()=>Alert.alert('Undo this record?','Your local activity record will be updated.',[
     {text:'Cancel'},
     {text:'Undo',onPress:()=>update(current=>{
       const prior=current.activity[task.id];

@@ -1,2 +1,18 @@
-import React from 'react';import {Text} from 'react-native';import {router} from 'expo-router';import {Button,Card,Screen,s,TaskCard} from '../../src/ui';import {useApp} from '../../src/state';
-export default function Today(){const {state,plan,update}=useApp();const reported=Object.values(state.activity).filter(a=>a.reportedAt).length;const total=plan.reduce((n,t)=>n+t.minutes,0);return <Screen title={`Hi, ${state.nickname}`}><Card><Text style={s.heading}>A little good, right where you are.</Text><Text style={s.body}>Your weekly actions · {total} / {state.budget} min planned</Text><Text style={s.meta}>{reported} self-reported actions · local demo</Text><Button label="Start an action" onPress={()=>router.push(plan.length?`/tasks/${plan[0].id}`:'/(tabs)/explore')}/><Button label="See all" secondary onPress={()=>router.push('/(tabs)/explore')}/></Card><Text style={s.heading}>This week's plan</Text>{plan.length?plan.map(t=><TaskCard key={t.id} task={t}/>):<Card><Text style={s.body}>No matching actions within your budget. Try another cause or explore all.</Text><Button label="Adjust interests" onPress={()=>router.push('/(tabs)/you')}/></Card>}<Button label="Refresh suggestions" secondary onPress={()=>update(s=>({...s,refresh:s.refresh+1}))}/><Card><Text style={s.heading}>Your ripple</Text><Text style={s.body}>Your actions are self-reported. Real-world outcomes are not verified.</Text><Button label="View impact" onPress={()=>router.push('/(tabs)/impact')}/></Card></Screen>}
+import React from 'react';
+import {Text,View} from 'react-native';
+import {router} from 'expo-router';
+import {Button,Card,Screen,c,s,TaskCard} from '../../src/ui';
+import {useApp} from '../../src/state';
+
+export default function Today(){
+ const {state,plan,update}=useApp();
+ const reported=Object.values(state.activity).filter(a=>a.reportedAt).length;
+ const total=plan.reduce((sum,task)=>sum+task.minutes,0);
+ return <Screen title={`Hi, ${state.nickname} 👋`} subtitle="A few simple, meaningful actions for your week.">
+  <Card tint><Text style={s.eyebrow}>YOUR WEEKLY PLAN</Text><Text style={s.heading}>This week's actions</Text><Text style={s.body}>{total} of {state.budget} minutes planned · {plan.length} sample actions</Text><View style={{height:9,borderRadius:9,backgroundColor:'#D4E1CC',overflow:'hidden'}}><View style={{width:`${Math.min(100,plan.length?reported/plan.length*100:0)}%`,height:9,backgroundColor:c.green}}/></View><Text style={[s.meta,{marginTop:9}]}>{reported} self-reported actions recorded on this device</Text></Card>
+  {plan.length?plan.map(task=><TaskCard key={task.id} task={task}/>):<Card><Text style={s.body}>No actions match your current choices. Try another cause or explore all sample actions.</Text><Button label="Adjust interests" onPress={()=>router.push('/(tabs)/you')}/></Card>}
+  <Button label="Explore more actions  →" onPress={()=>router.push('/(tabs)/explore')}/>
+  <Button label="Refresh suggestions" secondary onPress={()=>update(current=>({...current,refresh:current.refresh+1}))}/>
+  <View style={{height:16}}/><Card tint><Text style={s.eyebrow}>YOUR WHY</Text><Text style={s.heading}>Small actions, shared hopes.</Text><Text style={s.body}>Start with something manageable. Ripple records what you choose to do, while real-world outcomes still need independent verification.</Text><Button label="View my activity  →" secondary onPress={()=>router.push('/(tabs)/impact')}/></Card>
+ </Screen>
+}
