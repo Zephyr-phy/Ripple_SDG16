@@ -18,6 +18,9 @@
       "bundleIdentifier": "com.zephyrphy.ripplesdg16",
       "runtimeVersion": {
         "policy": "appVersion"
+      },
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
       }
     },
     "android": {
