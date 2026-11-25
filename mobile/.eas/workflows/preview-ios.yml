@@ -1,0 +1,13 @@
+name: Build Ripple iOS preview
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  build_ios:
+    name: Build iOS internal test app
+    type: build
+    params:
+      platform: ios
+      profile: preview
